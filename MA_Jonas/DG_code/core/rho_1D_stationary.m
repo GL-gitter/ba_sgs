@@ -8,10 +8,12 @@ nd = 4*(N+1); % Unbekannte pro DG-Element
 
 hbar = 6.582119569e-16; % eV*s
 Delta0 = 0.002; % eV
-[~,j] = min(abs(phi_werte-pi/2));
-n = 1;
+phi_Ziel = pi; % 2-fache Entartung (0,pi, 2pi, siehe Plot aus Schritt3.m)
+[~,j] = min(abs(phi_werte-phi_Ziel)); % Index in phi_werte holen, der phi_Ziel
+                                      % am nähesten ist
+n = 1; % Energiezweig auswählen
 E_ABS = [E_ABS_plus_num(:), E_ABS_minus_num(:)];
-phi = 0;
+phi = phi_werte(j);
 E = E_ABS(j,n);
 phi_L = -phi/2;
 phi_R = phi/2;
@@ -73,6 +75,16 @@ L_R = term_2;
 % Definition des verbleibenden impulsabhängigen Terms
 B = (U0-mu)*kron(s_VZ,eye(2));
 term_6 = 1i/hbar*kron(eye(N+1),B-E*eye(4));
+% term_6 = -1i*E/hbar*eye(nd);
+
+% term_6_a = 1i/hbar*kron(eye(N+1),B-E*eye(4));
+% term_6_b = -1i*E/hbar*eye(nd);
+% disp(term_6_a-term_6_b);
+% Fehler_term6 = norm(term_6_a-term_6_b,'fro') ...
+%     /norm(term_6_a,'fro');
+% fprintf('Relativer Unterschied: %.16e\n',Fehler_term6);
+
+
 L_0 = term_1 + term_3 + term_5 + term_6;
 L_BdG = kron(eye(K),L_0) ...
     + kron(diag(ones(K-1,1),1),L_R) ...
@@ -85,8 +97,31 @@ L_BdG = sparse(L_BdG);
 
 % L_BdG*u=0 mit Singulärwertzerlegung auflösen
 [~, Sigma, V_svd] = svd(full(L_BdG));
-u = V_svd(:,end);
+% u = V_svd(:,end);
+if abs(sin(phi)) < 1e-12
+    % u1 und u2, die das Problem lösen, in V_raum speichern
+    V_raum = V_svd(:,end-1:end);
+    % Auswahl desselben Spinors wie in Schritt4
+    c = V_raum(1:2,:)\[0;1];
+    % Eigenfunktion zusammensetzen
+    u = V_raum*c;
+else
+    u = V_svd(:,end);
+end
 
+% Fehler_u = norm(L_BdG*u)*L_x/vF;
+% fprintf('Fehler u: %.8e\n',Fehler_u);
+
+% u_1 = V_svd(:,end-1);
+% u_2 = V_svd(:,end);
+% u = (u_1 + 1i*u_2)/sqrt(2);
+% Fehler_u1 = norm(L_BdG*u_1)*L_x/vF;
+% Fehler_u2 = norm(L_BdG*u_2)*L_x/vF;
+% fprintf('Fehler u1: %.8e\n',Fehler_u1);
+% fprintf('Fehler u2: %.8e\n',Fehler_u2);
+
+Singulaerwerte = diag(Sigma)*L_x/vF;
+disp(Singulaerwerte(end-2:end));
 U = reshape(u,4,N+1,K);
 
 % Normierung innerhalb des Graphengebiets
@@ -108,25 +143,24 @@ end
 
 
 %% Ausgabe
-% Alle Einträge
-figure;
-for a = 1:4
-    for c = 1:4
-        rho_plot = squeeze(rho_E(a,c,:,:));
-        subplot(4,4,(a-1)*4+c);
-        mesh(x(:)*1e9,x(:)*1e9,real(rho_plot.'));
-        xlabel('x_1 [nm]');
-        ylabel('x_2 [nm]');
-        title(sprintf('Re(\\rho_{%d%d})',a,c));
-
-    end
-end
-sgtitle('Numerische energieaufgeloeste Dichtematrix');
+% % Alle Einträge einzeln
+% figure;
+% for a = 1:4
+%     for c = 1:4
+%         rho_plot = squeeze(rho_E(a,c,:,:));
+%         subplot(4,4,(a-1)*4+c);
+%         mesh(x(:)*1e9,x(:)*1e9,real(rho_plot.'));
+%         xlabel('x_1 [nm]');
+%         ylabel('x_2 [nm]');
+%         title(sprintf('Re(\\rho_{%d%d})',a,c));
+% 
+%     end
+% end
+% sgtitle('Numerische energieaufgeloeste Dichtematrix');
 
 
 % Heatmap
 rho_gross = reshape(permute(rho_E,[3 1 4 2]),4*Nx,4*Nx);
-
 figure;
 imagesc(abs(rho_gross));
 axis image;
@@ -135,4 +169,58 @@ title('Betrag der numerischen Dichtematrix');
 xlabel('x_2 und Komponentenindex');
 ylabel('x_1 und Komponentenindex');
 
-disp(Sigma(end-2:end,end-2:end))
+figure;
+
+subplot(1,2,1);
+imagesc(real(rho_gross));
+axis image;
+colorbar;
+title('Realteil');
+clim([-1,1]/(2*L));
+
+subplot(1,2,2);
+imagesc(imag(rho_gross));
+axis image;
+colorbar;
+title('Imaginaerteil');
+clim([-1,1]/(2*L));
+
+
+%% Untersuchung der numerischen Wellenfunktion
+% [~,idx_mitte] = min(abs(x(:)-L_x/2));
+% 
+% disp('DG: Psi(0)');
+% disp(Psi_E(:,1));
+% 
+% disp('DG: Psi(L/2)');
+% disp(Psi_E(:,idx_mitte));
+% 
+% disp('DG: Psi(L)');
+% disp(Psi_E(:,end));
+
+
+% %% Validierung durch Schritt 4
+% psi_ref = psi_E_n_x_normed{n,j};
+% 
+% rho_ref = complex(zeros(size(rho_E)));
+% 
+% for ix1 = 1:Nx
+%     for ix2 = 1:Nx
+%         rho_ref(:,:,ix1,ix2) = ...
+%             psi_ref(x(ix1))*psi_ref(x(ix2))';
+%     end
+% end
+% 
+% Fehler_rho = norm(rho_E(:)-rho_ref(:)) ...
+%     /norm(rho_ref(:));
+% 
+% fprintf('Relativer Fehler: %.8e\n',Fehler_rho);
+
+
+% Spur überprüfen: Massematrix zur Berücksichtigung der Integration über
+% das gesamte Rechengebiet (Integration: rho_gross enthält Wahrscheinlich-
+% keitsdichten), danach bilden der Spur
+% M_gesamt = kron(eye(K),M_k);
+% M_rho = kron(eye(4),M_gesamt);
+% Spur_DG = real(trace(M_rho*rho_gross));
+% disp(Spur_DG);

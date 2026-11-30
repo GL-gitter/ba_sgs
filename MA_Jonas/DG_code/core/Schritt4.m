@@ -19,8 +19,17 @@ for j = 1:length(phi_werte)
         C = T_h(E_n)*M_L(E_n,phi) - M_R(E_n,phi)*T_e(E_n);
         % b = -C(1,1)/C(1,2);
         % psi_e_0 = [1; b];
+
+        % [~,~,V] = svd(C);
+        % psi_e_0 = V(:,end); % V(:,end-1); hinter end für andere Lösung
         [~,~,V] = svd(C);
-        psi_e_0 = V(:,end);
+        if abs(phi_werte(j)) < 1e-12
+            % Auswahl des Zustands bei Entartung
+            psi_e_0 = [0;1];
+        else
+            psi_e_0 = V(:,end);
+        end
+
         Fehler_C = max(Fehler_C, norm(C*psi_e_0));
         psi_e_x = @(x) (cos(k_e(E_n)*x)*eye(2)+1i*sin(k_e(E_n)*x)* ...
                         sigma_x)*psi_e_0;
@@ -95,7 +104,8 @@ fprintf('Abweichung bei rho_he(x1,L): %.3e\n', Fehler_4);
 %% Gesamte Dichtematrix visualisieren
 % k_y=0, Pot=const., ideale Andreev-Reflexion
 % ======================================================================= %
-j = 1;
+phi_Ziel = 0;
+[~,j] = min(abs(phi_werte-phi_Ziel));
 n = 1;
 Nx = 100;
 x = linspace(0,L,Nx);
@@ -125,22 +135,22 @@ end
 % Gesamte Dichtematrix zu einer 2D-Matrix umformen
 rho_gross = reshape(permute(rho_plot,[3 1 4 2]),4*Nx,4*Nx);
 % Plot
-% Realteil
-figure;
-imagesc(real(rho_gross));
-axis image;
-colorbar;
-title('Realteil der gesamten Dichtematrix \rho_E');
-xlabel('x_2 und Komponentenindex');
-ylabel('x_1 und Komponentenindex');
-% Imaginärteil
-figure;
-imagesc(imag(rho_gross));
-axis image;
-colorbar;
-title('Imaginärteil der gesamten Dichtematrix \rho_E');
-xlabel('x_2 und Komponentenindex');
-ylabel('x_1 und Komponentenindex');
+% % Realteil
+% figure;
+% imagesc(real(rho_gross));
+% axis image;
+% colorbar;
+% title('Realteil der gesamten Dichtematrix \rho_E');
+% xlabel('x_2 und Komponentenindex');
+% ylabel('x_1 und Komponentenindex');
+% % Imaginärteil
+% figure;
+% imagesc(imag(rho_gross));
+% axis image;
+% colorbar;
+% title('Imaginärteil der gesamten Dichtematrix \rho_E');
+% xlabel('x_2 und Komponentenindex');
+% ylabel('x_1 und Komponentenindex');
 % Betrag
 figure;
 imagesc(abs(rho_gross));
@@ -187,3 +197,18 @@ ylabel('x_1 und Komponentenindex');
 % disp(rho_00);
 % 
 % Fehler = norm(rho_00 - psi(0)*psi(0)','fro');
+
+
+%% Untersuchung der Referenzwellenfunktion
+% j = 1;
+% n = 1;
+% psi_ref = psi_E_n_x_normed{n,j};
+% 
+% disp('Referenz: Psi(0)');
+% disp(psi_ref(0));
+% 
+% disp('Referenz: Psi(L/2)');
+% disp(psi_ref(L/2));
+% 
+% disp('Referenz: Psi(L)');
+% disp(psi_ref(L));

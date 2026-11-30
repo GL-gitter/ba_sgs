@@ -54,25 +54,26 @@ for j = 1:length(phi_werte)
     E_ABS_plus_ana(j) = Delta0*sqrt(1-sin(phi/2)^2);
     E_ABS_minus_ana(j) = -Delta0*sqrt(1-sin(phi/2)^2);
 end
-% Darstellung der Energien
-% Vergleich
-figure
-plot(phi_werte, E_ABS_plus_num, 'Linewidth', 1.5); hold on;
-plot(phi_werte, E_ABS_minus_num, 'Linewidth', 1.5); hold on;
-plot(phi_werte, E_ABS_plus_ana, '--', 'Linewidth', 1.5); hold on;
-plot(phi_werte, E_ABS_minus_ana, '--', 'Linewidth', 1.5);
-xlabel('\phi (rad)')
-ylabel('E_{ABS} (eV)')
-legend('Numerische Lösung E_+', 'Numerische Lösung E_-', ...
-'Analytische Lösung E_+', 'Analytische Lösung E_-')
-grid on
-title('ABS-Vergleich')
-% Nur numerische Ergebnisse
-figure
-plot(phi_werte, E_ABS_plus_num, 'Linewidth', 1.5); hold on;
-plot(phi_werte, E_ABS_minus_num, 'Linewidth', 1.5); hold on;
-xlabel('\phi (rad)')
-ylabel('E_{ABS} (eV)')
-legend('Numerische Lösung E_+', 'Numerische Lösung E_-')
-grid on
-title('ABS-Numerische Lösungen')
+
+%% Darstellung der Energien
+% % Vergleich
+% figure
+% plot(phi_werte, E_ABS_plus_num, 'Linewidth', 1.5); hold on;
+% plot(phi_werte, E_ABS_minus_num, 'Linewidth', 1.5); hold on;
+% plot(phi_werte, E_ABS_plus_ana, '--', 'Linewidth', 1.5); hold on;
+% plot(phi_werte, E_ABS_minus_ana, '--', 'Linewidth', 1.5);
+% xlabel('\phi (rad)')
+% ylabel('E_{ABS} (eV)')
+% legend('Numerische Lösung E_+', 'Numerische Lösung E_-', ...
+% 'Analytische Lösung E_+', 'Analytische Lösung E_-')
+% grid on
+% title('ABS-Vergleich')
+% % Nur numerische Ergebnisse
+% figure
+% plot(phi_werte, E_ABS_plus_num, 'Linewidth', 1.5); hold on;
+% plot(phi_werte, E_ABS_minus_num, 'Linewidth', 1.5); hold on;
+% xlabel('\phi (rad)')
+% ylabel('E_{ABS} (eV)')
+% legend('Numerische Lösung E_+', 'Numerische Lösung E_-')
+% grid on
+% title('ABS-Numerische Lösungen')
