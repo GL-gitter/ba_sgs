@@ -1,5 +1,8 @@
 % Stationäres Problem, k_y=0, Potential=0, Betrachtung idealer Andreev
 % -Reflexionen (und ABS)
+%
+% Erst "Schritt4.m" ausführen für die entsprechenden Parameter für die Phase 
+% und die ABS
 
 %% Matrizen und Parameter
 N = 1; % Polynomgrad des DG-Ansatzes, N+1 Knoten
@@ -97,16 +100,21 @@ L_BdG = sparse(L_BdG);
 
 % L_BdG*u=0 mit Singulärwertzerlegung auflösen
 [~, Sigma, V_svd] = svd(full(L_BdG));
+Singulaerwerte = diag(Sigma)*L_x/vF;
+tol = 1e-5;
+Entartungsgrad = sum(Singulaerwerte < tol);
 % u = V_svd(:,end);
-if abs(sin(phi)) < 1e-12
+if Entartungsgrad == 2
     % u1 und u2, die das Problem lösen, in V_raum speichern
     V_raum = V_svd(:,end-1:end);
     % Auswahl desselben Spinors wie in Schritt4
     c = V_raum(1:2,:)\[0;1];
     % Eigenfunktion zusammensetzen
     u = V_raum*c;
-else
+elseif Entartungsgrad == 1
     u = V_svd(:,end);
+else 
+    error('Fehler bei Singulärwertzerlegung');
 end
 
 % Fehler_u = norm(L_BdG*u)*L_x/vF;
@@ -165,6 +173,9 @@ figure;
 imagesc(abs(rho_gross));
 axis image;
 colorbar;
+clim([0,1/(2*L)]); % Fester Farbbereich für bessere Vergleiche, ergibt sich
+                   % aus der Normierung: \Int_0^L psi^dag*psi dx=1, daraus 
+                   % ergibt sich die Konstante C=1/2L
 title('Betrag der numerischen Dichtematrix');
 xlabel('x_2 und Komponentenindex');
 ylabel('x_1 und Komponentenindex');

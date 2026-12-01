@@ -1,13 +1,13 @@
 % Erst "Schritt3.m" und
 % "Schritt4.m" für die nötigen Parameter in dem Workspace ausführen
 %% Definitionen
+mu = 0.0; % eV
+U0 = 0; % eV
 sigma_x = [0 1; 1 0]; % Pauli-Matrix
 sigma_y = [0 -1i; 1i 0];
 sigma_z = [1 0; 0 -1];
-mu = 0.0; % eV, =0 für Dirac-Punkt
 Delta0 = 0.002; % eV
 L = 10e-9; % 10 nm für L<<xi_0
-U0 = 0; % eV
 k_y_werte = linspace(-3/L,3/L,31); % 1/L
 % Wellenvektoren in x-Richtung
 k_x_e = @(E,k_y) sqrt(((mu-U0+E)/(hbar*vF))^2 - k_y^2);
