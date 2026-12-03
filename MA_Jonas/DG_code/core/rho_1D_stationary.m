@@ -11,7 +11,7 @@ nd = 4*(N+1); % Unbekannte pro DG-Element
 
 hbar = 6.582119569e-16; % eV*s
 Delta0 = 0.002; % eV
-phi_Ziel = pi; % 2-fache Entartung (0,pi, 2pi, siehe Plot aus Schritt3.m)
+phi_Ziel = 0; % 2-fache Entartung (0,pi, 2pi, siehe Plot aus Schritt3.m)
 [~,j] = min(abs(phi_werte-phi_Ziel)); % Index in phi_werte holen, der phi_Ziel
                                       % am nähesten ist
 n = 1; % Energiezweig auswählen

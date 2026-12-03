@@ -5,7 +5,7 @@
 % Phase und die ABS
 
 %% Matrizen und Parameter
-phi_Ziel = pi/2;
+phi_Ziel = pi;
 k_y_Ziel = 1e8; % Möglicher Bereich: -3e8 bis 3e8
 n = 1; % Energiezweig auswählen
 
