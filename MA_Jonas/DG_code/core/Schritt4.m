@@ -151,14 +151,15 @@ rho_gross = reshape(permute(rho_plot,[3 1 4 2]),4*Nx,4*Nx);
 % title('Imaginärteil der gesamten Dichtematrix \rho_E');
 % xlabel('x_2 und Komponentenindex');
 % ylabel('x_1 und Komponentenindex');
-% Betrag
-figure;
-imagesc(abs(rho_gross));
-axis image;
-colorbar;
-title('Betrag der gesamten Dichtematrix');
-xlabel('x_2 und Komponentenindex');
-ylabel('x_1 und Komponentenindex');
+
+% % Betrag
+% figure;
+% imagesc(abs(rho_gross));
+% axis image;
+% colorbar;
+% title('Betrag der gesamten Dichtematrix');
+% xlabel('x_2 und Komponentenindex');
+% ylabel('x_1 und Komponentenindex');
 
 
 % %% Einen bestimmten Eigenzustand untersuchen

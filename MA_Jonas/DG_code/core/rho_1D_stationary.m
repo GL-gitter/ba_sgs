@@ -11,7 +11,7 @@ nd = 4*(N+1); % Unbekannte pro DG-Element
 
 hbar = 6.582119569e-16; % eV*s
 Delta0 = 0.002; % eV
-phi_Ziel = pi; % 2-fache Entartung (0,pi, 2pi, siehe Plot aus Schritt3.m)
+phi_Ziel = pi/2; % 2-fache Entartung (0,pi, 2pi, siehe Plot aus Schritt3.m)
 [~,j] = min(abs(phi_werte-phi_Ziel)); % Index in phi_werte holen, der phi_Ziel
                                       % am nähesten ist
 n = 1; % Energiezweig auswählen
@@ -108,7 +108,15 @@ if Entartungsgrad == 2
     % u1 und u2, die das Problem lösen, in V_raum speichern
     V_raum = V_svd(:,end-1:end);
     % Auswahl desselben Spinors wie in Schritt4
-    c = V_raum(1:2,:)\[0;1];
+
+    % Reine sigma_x Eigenzustände (von chi_+ und chi_-)
+    psi_plus = 1/sqrt(2)*[1;1];
+    psi_minus = 1/sqrt(2)*[1;-1];
+    % Überlagerungen 1/sqrt(2)*(chi_+ - chi_-) und 1/sqrt(2)*(chi_+ + chi_-)
+    ueberlagerung1 = [0;1];
+    ueberlagerung2 = [1;0];
+    
+    c = V_raum(1:2,:)\ueberlagerung1;
     % Eigenfunktion zusammensetzen
     u = V_raum*c;
 elseif Entartungsgrad == 1

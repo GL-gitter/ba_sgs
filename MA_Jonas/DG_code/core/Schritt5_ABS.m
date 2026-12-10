@@ -3,7 +3,7 @@
 
 %% Definitionen
 L = 10e-9; % 10 nm für L<<xi_0
-mu = 0.0; % eV
+mu = 0.1; % eV
 U0 = 0; % eV
 phi_werte = linspace(0, 2*pi, 101);
 k_y_werte = linspace(-3/L, 3/L, 101); % 1/L

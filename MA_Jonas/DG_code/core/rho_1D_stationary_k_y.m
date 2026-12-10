@@ -5,8 +5,8 @@
 % Phase und die ABS
 
 %% Matrizen und Parameter
-phi_Ziel = pi/2;
-k_y_Ziel = 1e8; % Möglicher Bereich: -3e8 bis 3e8
+phi_Ziel = 2*pi;
+k_y_Ziel = 2e8; % Möglicher Bereich: -3e8 bis 3e8
 n = 1; % Energiezweig auswählen
 
 N = 1; % Polynomgrad des DG-Ansatzes, N+1 Knoten
@@ -141,6 +141,8 @@ U = reshape(u,4,N+1,K);
 % Normierung innerhalb des Graphengebiets
 Normierung = 0;
 for k = 1:K
+    % Folgend aus der Bedingung für die Normierung aus der QM und Einsetzen 
+    % des DG-Ansatzes für Psi
     Normierung = Normierung + real(trace(U(:,:,k)*M_k*U(:,:,k)'));
 end
 U = U/sqrt(Normierung);
