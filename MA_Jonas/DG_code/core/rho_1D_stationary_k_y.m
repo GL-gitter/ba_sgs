@@ -5,8 +5,8 @@
 % Phase und die ABS
 
 %% Matrizen und Parameter
-phi_Ziel = 2*pi;
-k_y_Ziel = 2e8; % Möglicher Bereich: -3e8 bis 3e8
+phi_Ziel = 3*pi/4;
+k_y_Ziel = 0; % Möglicher Bereich: -3e8 bis 3e8
 n = 1; % Energiezweig auswählen
 
 N = 1; % Polynomgrad des DG-Ansatzes, N+1 Knoten
@@ -135,7 +135,7 @@ end
 % fprintf('Fehler u2: %.8e\n',Fehler_u2);
 
 Singulaerwerte = diag(Sigma)*L_x/vF;
-disp(Singulaerwerte(end-2:end));
+disp(Singulaerwerte(end-4:end));
 U = reshape(u,4,N+1,K);
 
 % Normierung innerhalb des Graphengebiets

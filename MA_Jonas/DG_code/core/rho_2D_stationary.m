@@ -6,12 +6,12 @@
 
 %% Parameter
 phi_Ziel = 0;
-k_y_Ziel = 8e5; % Möglicher Bereich: -3e8 bis 3e8
+k_y_Ziel = 0; % Möglicher Bereich: -3e8 bis 3e8
 n = 1; % Energiezweig auswählen
 
 N = 1; % Polynomgrad des DG-Ansatzes, N+1 Knoten
-K_x = 36; % Unterteilung der x-Richtung in 96 DG-Elemente
-K_y = 36; % Unterteilung der y-Richtung in 96 DG-Elemente
+K_x = 32; % Unterteilung der x-Richtung in 96 DG-Elemente
+K_y = 32; % Unterteilung der y-Richtung in 96 DG-Elemente
 K = K_x*K_y;
 nd = 4*(N+1)^2; % Unbekannte pro DG-Element
 
@@ -130,7 +130,7 @@ J = Diag_main + Diag_first + edges;
 L_BdG = kron(speye(K_y), J) + Diag_fourth_fifth;
 
 % L_BdG*u=0 lösen
-[~, Sigma, V_svd] = svds(L_BdG, 6, 'smallest');
+[~, Sigma, V_svd] = svds(L_BdG, 10, 'smallest');
 Singulaerwerte = diag(Sigma)*L_x/(vF*d_x*d_y);
 tol = 1e-5;
 idx = Singulaerwerte < tol;
@@ -142,7 +142,7 @@ V_raum = V_svd(:,idx);
 u = V_raum(:,1); % Eine Eigenfunktion als Lösung auswählen
 
 Singulaerwerte = diag(Sigma)*L_x/(vF*d_x*d_y);
-disp(Singulaerwerte(end-2:end));
+disp(Singulaerwerte(end-5:end));
 U = reshape(u,4,(N+1)^2,K);
 
 % Normierung innerhalb des Graphengebiets
