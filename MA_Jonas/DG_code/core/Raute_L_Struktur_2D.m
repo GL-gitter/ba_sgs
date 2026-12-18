@@ -1,6 +1,10 @@
+% [Raute]: Code gibt die Grundstruktur für die L-Systemmatrix ohne 
+% Korrekturen für die Geometrie, Andreev-RB und periodische RB in vertikaler 
+% Richtung
+
 clear;
 clc;
-close all;
+
 
 % 1. Definition der beiden Rauten
 P = [0  0  1  0  0;

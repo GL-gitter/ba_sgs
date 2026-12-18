@@ -141,7 +141,6 @@ end
 V_raum = V_svd(:,idx);
 u = V_raum(:,1); % Eine Eigenfunktion als Lösung auswählen
 
-Singulaerwerte = diag(Sigma)*L_x/(vF*d_x*d_y);
 disp(Singulaerwerte(end-5:end));
 U = reshape(u,4,(N+1)^2,K);
 
