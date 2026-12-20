@@ -10,8 +10,8 @@ k_y_Ziel = 0; % Möglicher Bereich: -3e8 bis 3e8
 n = 1; % Energiezweig auswählen
 
 N = 1; % Polynomgrad des DG-Ansatzes, N+1 Knoten
-K_x = 32; % Unterteilung der x-Richtung in 96 DG-Elemente
-K_y = 32; % Unterteilung der y-Richtung in 96 DG-Elemente
+K_x = 36; % Unterteilung der x-Richtung in 36 DG-Elemente
+K_y = 36; % Unterteilung der y-Richtung in 36 DG-Elemente
 K = K_x*K_y;
 nd = 4*(N+1)^2; % Unbekannte pro DG-Element
 
@@ -185,8 +185,8 @@ clim([0,1/(2*L_x*L_y)]); % Fester Farbbereich für bessere Vergleiche, ergibt
                    % sich aus der Normierung: \Int_0^L psi^dag*psi dx=1, 
                    % daraus ergibt sich die Konstante C=1/2L
 title('Betrag der numerischen Dichtematrix');
-xlabel('y');
-ylabel('x');
+xlabel('x_2, y_2 und Spaltenindex j');
+ylabel('x_1, y_1 und Zeilenindex i');
 
 % figure;
 % 

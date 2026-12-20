@@ -1,5 +1,5 @@
-% Erst "Schritt3.m" und
-% "Schritt4.m" für die nötigen Parameter in dem Workspace ausführen
+% Beinhaltet Code, damit nicht zunächst "Schritt3.m" und "Schritt4.m" 
+% ausgeführt werden müssen.
 
 %% Definitionen
 L = 10e-9; % 10 nm für L<<xi_0
